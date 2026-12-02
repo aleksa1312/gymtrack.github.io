@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="sr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GYMTRACK</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecebe7;--ink:#1d1f22;--card:#f7f6f3;--line:#d3d0c9;--mut:#6a6d70;--fig:#cdcac3;--acc:#f26a0f;--accink:#1a0f05;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101113;--ink:#efeeea;--card:#1a1c1f;--line:#2c2f33;--mut:#9a9da1;--fig:#34373b;--acc:#ff7a1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101113;--ink:#efeeea;--card:#1a1c1f;--line:#2c2f33;--mut:#9a9da1;--fig:#34373b;--acc:#ff7a1a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+.logo{font:800 22px "Barlow Condensed",Impact,sans-serif;letter-spacing:.14em;color:var(--mut);margin:0 0 14px}
+.logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:8px}
+h2{font:800 30px "Barlow Condensed",Impact,sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px}
+section.p[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.big{font:800 clamp(130px,42vw,230px)/.85 "Barlow Condensed",Impact,sans-serif;color:var(--acc);margin:6px 0 0;text-align:center}
+.lbl{text-align:center;color:var(--mut);font-size:18px;margin:6px 0 18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.stats b{display:block;font:800 40px/1 "Barlow Condensed",Impact,sans-serif}.stats span{color:var(--mut);font-size:14px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.go{width:100%;background:var(--acc);color:var(--accink);border:0;border-radius:12px;font:800 22px "Barlow Condensed",Impact,sans-serif;letter-spacing:.04em;padding:14px;margin-top:16px;min-height:48px}
+.go.on{background:transparent;color:var(--ink);border:2px solid var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.week{display:flex;justify-content:space-between;margin-top:6px}
+.week div{text-align:center;font-size:13px;color:var(--mut)}
+.dot{display:block;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);margin:4px auto 0}
+.dot.on{background:var(--acc);border-color:var(--acc)}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px}
+.mh strong{font:800 26px "Barlow Condensed",Impact,sans-serif}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .w{text-align:center;color:var(--mut);font-size:13px}
+.d{aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:16px;font-weight:600;padding:0;min-height:40px}
+.d.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.d.today{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--mut)}
+.d:disabled{opacity:.3;cursor:default}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;white-space:nowrap;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.ex[aria-pressed="true"]{border-color:var(--acc)}
+.ex svg{width:100%;height:auto;max-height:130px}
+.ex b{font:800 20px/1.1 "Barlow Condensed",Impact,sans-serif}.ex small{color:var(--mut)}
+.combo svg{width:100%;max-width:280px;display:block;margin:0 auto}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pre button{border:1px solid var(--acc);background:transparent;border-radius:10px;padding:8px 14px;min-height:40px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;border-radius:10px;padding:10px 4px;font:800 19px "Barlow Condensed",Impact,sans-serif;letter-spacing:.04em;color:var(--mut);min-height:48px}
+nav button[aria-current="page"]{color:var(--acc)}
+input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.bar svg{width:100%;height:auto}
+.bar p{text-align:center;color:var(--mut);margin:4px 0 0}
+h1{font:800 clamp(52px,14vw,96px)/.9 "Barlow Condensed",Impact,sans-serif;margin:8px 0 4px}
+form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+label{display:flex;flex-direction:column;font-size:14px;color:var(--mut);gap:4px}.wide{grid-column:1/-1}
+select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+form .go{grid-column:1/-1}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}li:first-child{border-top:0}
+li .n{flex:1}li .n small{color:var(--mut);display:block}
+.pr{background:var(--acc);color:var(--accink);font:600 14px "Barlow Condensed",sans-serif;padding:1px 7px;border-radius:3px}
+li button{padding:4px 9px;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:36px}
+.empty{color:var(--mut)}
+@media (max-width:480px){form{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main>
+<section class="p" id="p-trening">
+<h1>GYMTRACK</h1>
+<p class="sub">Zabeleži seriju, vidi koliko tegova ide na šipku i prati napredak.</p>
+<div class="card bar" aria-live="polite"><svg id="bar" viewBox="0 0 440 120" role="img" aria-label="Šipka sa tegovima"></svg><p id="barTxt"></p></div>
+<div class="card"><h2>Nova serija</h2>
+<form id="f">
+<label class="wide">Vežba<select id="vz"></select></label>
+<label>Tegovi (kg)<input id="w" type="number" min="0" step="0.5" value="60" inputmode="decimal" required></label>
+<label>Ponavljanja<input id="r" type="number" min="1" max="100" value="8" inputmode="numeric" required></label>
+<label>Šipka (kg)<input id="b" type="number" min="0" step="0.5" value="20" inputmode="decimal"></label>
+<button class="go" type="submit">Dodaj seriju</button>
+</form></div>
+<div class="card"><h2>Pregled</h2>
+<div class="stats" style="grid-template-columns:repeat(3,1fr)">
+<div><b id="s1">0</b><span>serija</span></div><div><b id="s2">0</b><span>kg ukupno podignuto</span></div><div><b id="s3">0</b><span>rekorda</span></div>
+</div></div>
+<div class="card"><h2>Napredak</h2>
+<label>Vežba<select id="cx"></select></label>
+<div style="overflow-x:auto"><svg id="ch" viewBox="0 0 600 190" role="img" aria-label="Grafikon napretka" style="width:100%;min-width:420px"></svg></div></div>
+<div class="card"><h2>Poslednje serije</h2><ul id="list"></ul></div>
+</section>
+
+<section class="p" id="p-kalendar" hidden>
+<p class="logo"><i></i>GYMTRACK</p>
+<h2>Kalendar</h2>
+<p class="sub">Dodirni dan u kom si bio u teretani.</p>
+<div class="card">
+<div class="mh"><button id="pv" aria-label="Prethodni mesec">‹</button><strong id="cm"></strong><button id="nx" aria-label="Sledeći mesec">›</button></div>
+<div class="cal" id="cal"></div>
+<p class="sub" style="margin:14px 0 0" id="cc"></p>
+</div>
+</section>
+
+<section class="p" id="p-vezbe" hidden>
+<p class="logo"><i></i>GYMTRACK</p>
+<h2>Vežbe</h2>
+<p class="sub">Izaberi vežbe i vidi koje mišiće pogađaš.</p>
+<div class="card combo"><strong>Moja kombinacija</strong>
+<div id="cb"></div>
+<div class="pre" id="pre"></div></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</section>
+</main>
+<nav><button data-p="trening">Trening</button><button data-p="kalendar">Kalendar</button><button data-p="vezbe">Vežbe</button></nav>
+<script>
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+let D=new Set(),SEL=new Set(),V=new Date(),F="sve";V.setDate(1);
+try{D=new Set(JSON.parse(localStorage.getItem("gd")||"[]"));SEL=new Set(JSON.parse(localStorage.getItem("gx")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("gd",JSON.stringify([...D]));localStorage.setItem("gx",JSON.stringify([...SEL]))}catch(e){}};
+const MN={grudi:"Grudi",ledja:"Leđa",ramena:"Ramena",ruke:"Ruke",core:"Stomak",noge:"Noge"};
+const EX=[
+["bench","Bench press",["grudi","ramena","ruke"]],["sklek","Sklekovi",["grudi","ramena","ruke","core"]],["fly","Razvlačenje bučica",["grudi"]],
+["ohp","Potisak iznad glave",["ramena","ruke"]],["bocno","Bočno podizanje",["ramena"]],["zgib","Zgibovi",["ledja","ruke"]],
+["vesl","Veslanje sa šipkom",["ledja","ruke"]],["lat","Lat pulldown",["ledja","ruke"]],["mrtvo","Mrtvo dizanje",["ledja","noge","core"]],
+["cucanj","Čučanj",["noge","core"]],["iskorak","Iskorak",["noge"]],["leg","Leg press",["noge"]],
+["bic","Biceps pregib",["ruke"]],["tric","Triceps sklek",["ruke","grudi"]],["plank","Plank",["core","ramena"]],["noge-up","Podizanje nogu",["core"]]];
+const PRE={"Push":["bench","ohp","tric","bocno"],"Pull":["zgib","vesl","lat","bic"],"Noge":["cucanj","leg","iskorak","mrtvo"],"Ceo trening":["cucanj","bench","vesl","ohp","plank"]};
+function body(set){const f=g=>`fill="${set.has(g)?"var(--acc)":"var(--fig)"}"`;
+ const arms=g=>`<rect x="16" y="50" width="11" height="46" rx="5" ${f("ruke")}/><rect x="73" y="50" width="11" height="46" rx="5" ${f("ruke")}/>`;
+ const legs=`<rect x="37" y="102" width="11" height="82" rx="5" ${f("noge")}/><rect x="52" y="102" width="11" height="82" rx="5" ${f("noge")}/>`;
+ const sh=`<ellipse cx="30" cy="46" rx="10" ry="8" ${f("ramena")}/><ellipse cx="70" cy="46" rx="10" ry="8" ${f("ramena")}/>`;
+ const head=`<circle cx="50" cy="20" r="11" fill="var(--fig)"/>`;
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="Mišići: ${[...set].map(g=>MN[g]).join(", ")||"nijedan"}"><g>${head}${sh}<rect x="36" y="42" width="28" height="24" rx="6" ${f("grudi")}/><rect x="38" y="68" width="24" height="30" rx="6" ${f("core")}/>${arms()}${legs}</g><g transform="translate(100,0)">${head}${sh}<rect x="36" y="42" width="28" height="52" rx="6" ${f("ledja")}/>${arms()}${legs}</g></svg>`}
+const PL=[[25,"#d1342b",100],[20,"#2456a6",100],[15,"#e8b400",84],[10,"#2f8f4e",68],[5,"#f2f2f2",52],[2.5,"#2a2a2a",40],[1.25,"#999",32]];
+const cnt=(y,m)=>[...D].filter(k=>k.startsWith(y+"-"+pad(m+1)+"-")).length;
+const mon=d=>{const s=d.toLocaleDateString("sr-Latn-RS",{month:"long",year:"numeric"});return s[0].toUpperCase()+s.slice(1)};
+function cal(){const y=V.getFullYear(),m=V.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),today=key(new Date());
+ $("cm").textContent=mon(V);let h=["Pon","Uto","Sre","Čet","Pet","Sub","Ned"].map(x=>`<div class="w">${x}</div>`).join("")+"<span></span>".repeat(first);
+ for(let i=1;i<=n;i++){const k=y+"-"+pad(m+1)+"-"+pad(i),fut=k>today;h+=`<button class="d${D.has(k)?" on":""}${k===today?" today":""}" data-k="${k}" aria-pressed="${D.has(k)}" ${fut?"disabled":""}>${i}</button>`}
+ $("cal").innerHTML=h;const c=cnt(y,m);$("cc").textContent=`U ovom mesecu: ${c} ${c===1?"dan":"dana"} u teretani.`}
+function ex(){const sel=new Set();EX.filter(e=>SEL.has(e[0])).forEach(e=>e[2].forEach(g=>sel.add(g)));
+ $("cb").innerHTML=body(sel)+`<p class="sub" style="text-align:center;margin:8px 0 0">${SEL.size?`${SEL.size} vežbi. Pogađaš: ${[...sel].map(g=>MN[g]).join(", ")}.`:"Izaberi vežbe ispod ili gotovu kombinaciju."}</p>`;
+ $("pre").innerHTML=Object.keys(PRE).map(k=>`<button data-pre="${k}">${k}</button>`).join("")+(SEL.size?'<button data-pre="x">Očisti</button>':"");
+ $("chips").innerHTML=["sve",...Object.keys(MN)].map(g=>`<button class="chip" data-f="${g}" aria-pressed="${F===g}">${g==="sve"?"Sve":MN[g]}</button>`).join("");
+ $("grid").innerHTML=EX.filter(e=>F==="sve"||e[2].includes(F)).map(e=>`<button class="ex" data-id="${e[0]}" aria-pressed="${SEL.has(e[0])}">${body(new Set(e[2]))}<b>${e[1]}</b><small>${e[2].map(g=>MN[g]).join(", ")}</small></button>`).join("")}
+function show(p){if(!["trening","kalendar","vezbe"].includes(p))p="trening";
+ document.querySelectorAll("section.p").forEach(s=>s.hidden=s.id!=="p-"+p);
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.p===p?"page":"false"))}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.p){location.hash=t.dataset.p;show(t.dataset.p)}
+ else if(t.dataset.k){D.has(t.dataset.k)?D.delete(t.dataset.k):D.add(t.dataset.k);save();cal()}
+ else if(t.id==="pv"){V.setMonth(V.getMonth()-1);cal()}else if(t.id==="nx"){V.setMonth(V.getMonth()+1);cal()}
+ else if(t.dataset.f){F=t.dataset.f;ex()}
+ else if(t.dataset.id){SEL.has(t.dataset.id)?SEL.delete(t.dataset.id):SEL.add(t.dataset.id);save();ex()}
+ else if(t.dataset.pre){t.dataset.pre==="x"?SEL.clear():(SEL=new Set(PRE[t.dataset.pre]));save();ex()}});
+let S=[];try{S=JSON.parse(localStorage.getItem("gt")||"[]")}catch(e){}
+const saveS=()=>{try{localStorage.setItem("gt",JSON.stringify(S))}catch(e){}};
+const e1=(w,r)=>w*(1+r/30);
+EX.forEach(x=>{$("vz").add(new Option(x[1],x[1]));$("cx").add(new Option(x[1],x[1]))});
+function bar(w,b){let side=(w-b)/2,out=[];
+ if(side>0)for(const[p]of PL){while(side>=p-1e-9&&out.length<8){out.push(p);side-=p}}
+ let g='<rect x="10" y="57" width="420" height="6" rx="3" fill="#8d9094"/><rect x="104" y="52" width="6" height="16" fill="#6a6d70"/><rect x="330" y="52" width="6" height="16" fill="#6a6d70"/>';
+ out.forEach((p,i)=>{const d=PL.find(q=>q[0]===p);g+=`<rect x="${336+i*13}" y="${60-d[2]/2}" width="11" height="${d[2]}" rx="2" fill="${d[1]}" stroke="#00000055"/><rect x="${93-i*13}" y="${60-d[2]/2}" width="11" height="${d[2]}" rx="2" fill="${d[1]}" stroke="#00000055"/>`});
+ $("bar").innerHTML=g;$("barTxt").textContent=out.length?`Sa svake strane: ${out.join(" + ")} kg`:`Samo šipka (${b} kg)`}
+function chart(){const exn=$("cx").value,days={};
+ S.filter(s=>s.ex===exn).forEach(s=>{const k=new Date(s.t).toDateString();days[k]=Math.max(days[k]||0,e1(s.w,s.r))});
+ const v=Object.values(days).slice(-12),el=$("ch");
+ if(v.length<2){el.innerHTML='<text x="300" y="95" text-anchor="middle" fill="currentColor" opacity=".6" font-size="16">Zabeleži bar 2 različita dana da vidiš grafikon.</text>';return}
+ const mn=Math.min(...v)*.95,mx=Math.max(...v)*1.05,X=i=>30+i*(540/(v.length-1)),Y=y=>160-(y-mn)/(mx-mn||1)*130;
+ let g=`<line x1="30" y1="160" x2="570" y2="160" stroke="currentColor" opacity=".25"/><polyline fill="none" stroke="var(--acc)" stroke-width="4" points="${v.map((y,i)=>X(i)+","+Y(y)).join(" ")}"/>`;
+ v.forEach((y,i)=>g+=`<circle cx="${X(i)}" cy="${Y(y)}" r="5" fill="var(--acc)"/>`);
+ g+=`<text x="30" y="182" font-size="13" fill="currentColor" opacity=".7">Procenjeni maksimum (1RM): ${Math.round(v[0])} → ${Math.round(v[v.length-1])} kg</text>`;el.innerHTML=g}
+function renderT(){$("s1").textContent=S.length;$("s2").textContent=Math.round(S.reduce((a,s)=>a+s.w*s.r,0)).toLocaleString("sr-Latn-RS");$("s3").textContent=S.filter(s=>s.pr).length;
+ const L=$("list");L.innerHTML="";if(!S.length)L.innerHTML='<li class="empty">Još nema serija. Dodaj prvu iznad.</li>';
+ S.slice(-15).reverse().forEach(s=>{const li=document.createElement("li");
+  li.innerHTML=`<div class="n"><strong>${s.ex}</strong><small>${s.w} kg × ${s.r} · ${new Date(s.t).toLocaleDateString("sr-Latn-RS",{day:"numeric",month:"numeric"})}</small></div>${s.pr?'<span class="pr">NOVI REKORD</span>':""}<button aria-label="Obriši seriju">Obriši</button>`;
+  li.querySelector("button").onclick=()=>{S=S.filter(x=>x.id!==s.id);saveS();renderT()};L.appendChild(li)});chart()}
+$("f").onsubmit=ev=>{ev.preventDefault();const exn=$("vz").value,w=parseFloat($("w").value),r=parseInt($("r").value,10),b=parseFloat($("b").value)||0;
+ if(!(w>=0)||!(r>=1))return;const prior=S.filter(s=>s.ex===exn).map(s=>e1(s.w,s.r));
+ S.push({id:Date.now(),ex:exn,w,r,t:Date.now(),pr:prior.length>0&&e1(w,r)>Math.max(...prior)});
+ D.add(key(new Date()));save();saveS();bar(w,b);renderT();cal()};
+["w","b"].forEach(i=>$(i).oninput=()=>bar(parseFloat($("w").value)||0,parseFloat($("b").value)||0));
+$("cx").onchange=chart;
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+bar(60,20);renderT();cal();ex();show(location.hash.slice(1));
+</script></body></html>
